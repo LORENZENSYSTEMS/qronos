@@ -434,7 +434,7 @@ export default function CompanyScreen() {
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={COLORS.accent} />
                     }
                 >
-                    <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+                    <StatusBar barStyle="light-content" />
 
                     <View style={styles.headerRow}>
                         <View style={{ flex: 1 }}>

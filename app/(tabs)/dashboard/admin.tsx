@@ -326,7 +326,7 @@ export default function AdminDashboardScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+      <StatusBar barStyle="light-content" />
 
       {/* Header Estilo Premium */}
       <View style={styles.header}>

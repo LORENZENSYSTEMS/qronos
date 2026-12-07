@@ -6,6 +6,7 @@ import type {
   NotificationResponse,
 } from 'expo-notifications';
 import { Platform } from 'react-native';
+import { obtainExpoPushToken } from './pushToken';
 
 const EXPO_PUSH_TOKEN_KEY = 'expoPushToken';
 
@@ -65,50 +66,10 @@ export async function getPushToken(): Promise<string | null> {
 }
 
 export async function registerForPushNotificationsAsync(): Promise<string | undefined> {
-  const notifications = Notifications;
-  if (!notifications) return undefined;
-
-  let token;
-
-  if (Platform.OS === 'android') {
-    await notifications.setNotificationChannelAsync('default', {
-      name: 'default',
-      importance: notifications.AndroidImportance.MAX,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#FF231F7C',
-    });
-  }
-
-  if (!Device.isDevice) {
-    alert('Las notificaciones Push requieren un dispositivo físico (no funciona en emulador)');
-    return undefined;
-  }
-
-  const { status: existingStatus } = await notifications.getPermissionsAsync();
-  let finalStatus = existingStatus;
-
-  if (existingStatus !== 'granted') {
-    const { status } = await notifications.requestPermissionsAsync();
-    finalStatus = status;
-  }
-
-  if (finalStatus !== 'granted') {
-    alert('¡Permiso de notificaciones denegado!');
-    return undefined;
-  }
-
-  const projectId = process.env.EXPO_PUBLIC_EXPO_PROJECT_ID;
-
-  if (!projectId) {
-    console.error("Error: No se encontró el Project ID en app.json. Asegúrate de tener configurado EAS.");
-    return undefined;
-  }
-
-  try {
-    token = (await notifications.getExpoPushTokenAsync({ projectId })).data;
-  } catch (e) {
-    console.error("Error obteniendo el token de Expo:", e);
-  }
-
-  return token;
+  return obtainExpoPushToken({
+    notifications: Notifications,
+    isDevice: Device.isDevice,
+    platformOS: Platform.OS,
+    projectId: process.env.EXPO_PUBLIC_EXPO_PROJECT_ID,
+  });
 }

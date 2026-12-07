@@ -231,7 +231,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+      <StatusBar barStyle="light-content" />
 
       {/* HEADER PROFESIONAL CON BOTÓN REFRESH */}
       <View style={styles.header}>

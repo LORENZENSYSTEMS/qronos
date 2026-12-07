@@ -285,7 +285,7 @@ export default function UbicacionesScreen() {
         >
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                 <View style={styles.container}>
-                    <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+                    <StatusBar barStyle="light-content" />
 
                     <View style={styles.header}>
                         <TouchableOpacity onPress={() => router.back()} style={styles.headerBtn}>

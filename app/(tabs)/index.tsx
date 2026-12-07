@@ -6,7 +6,6 @@ import { useRouter } from "expo-router";
 import * as SecureStore from 'expo-secure-store';
 import { reload, signInWithEmailAndPassword } from 'firebase/auth';
 import { useEffect, useRef, useState } from 'react';
-import { useAppleAuth } from '../../hooks/useAppleAuth';
 import {
     ActivityIndicator,
     Alert,
@@ -25,16 +24,17 @@ import {
     useWindowDimensions
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { auth } from '../../src/firebaseConfig';
-import { getPushToken } from '../../src/services/notifications';
-import {
-  googleSignIn,
-  googleSignOut,
-  hasPlayServices,
-  isGoogleSigninAvailable,
-} from '../../src/services/googleSignin';
-import '../../src/googleSignin';
+import { useAppleAuth } from '../../hooks/useAppleAuth';
 import { useAuthNavigation } from '../../hooks/useAuthNavigation';
+import { auth } from '../../src/firebaseConfig';
+import '../../src/googleSignin';
+import {
+    googleSignIn,
+    googleSignOut,
+    hasPlayServices,
+    isGoogleSigninAvailable,
+} from '../../src/services/googleSignin';
+import { getPushToken } from '../../src/services/notifications';
 
 // --- PALETA QRONNOS ---
 const COLORS = {
@@ -197,7 +197,12 @@ export default function HomeScreen() {
         setIsLoggingIn(true);
         try {
             let expoToken = null;
-            expoToken = await getPushToken();
+            try {
+                expoToken = await getPushToken();
+            } catch (tokenError) {
+                console.warn("No se pudo obtener el token de notificaciones:", tokenError);
+                expoToken = null;
+            }
 
             const userCredential = await signInWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
@@ -209,7 +214,7 @@ export default function HomeScreen() {
                 return;
             }
 
-            console.log(expoToken)
+            console.warn(expoToken)
             const response = await fetch(LOGIN_CLIENTE_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -242,11 +247,11 @@ export default function HomeScreen() {
                 goToDashboard();
 
             } else {
-                Alert.alert("Error", data.message || "Credenciales incorrectas.");
+                Alert.alert("Error", data);
             }
 
         } catch (error: any) {
-            Alert.alert("Error de Acceso", "Correo o contraseña incorrecta.");
+            Alert.alert("Error de Acceso", error.message || "No se pudo iniciar sesión. Intenta de nuevo.");
         } finally {
             setIsLoggingIn(false);
         }
@@ -261,7 +266,12 @@ export default function HomeScreen() {
             }
 
             let expoToken = null;
-            expoToken = await getPushToken();
+            try {
+                expoToken = await getPushToken();
+            } catch (tokenError) {
+                console.warn("No se pudo obtener el token de notificaciones:", tokenError);
+                expoToken = null;
+            }
 
             await hasPlayServices();
 
@@ -341,7 +351,12 @@ export default function HomeScreen() {
         setIsAppleLoading(true);
         try {
             let expoToken = null;
-            expoToken = await getPushToken();
+            try {
+                expoToken = await getPushToken();
+            } catch (tokenError) {
+                console.warn("No se pudo obtener el token de notificaciones:", tokenError);
+                expoToken = null;
+            }
 
             const result = await appleSignIn();
 
@@ -427,7 +442,7 @@ export default function HomeScreen() {
         >
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                 <View style={styles.fullContainer}>
-                    <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+                    <StatusBar barStyle="light-content" />
 
                     {/* --- CONTENIDO DEL LOGIN --- */}
                     <Animated.View style={[styles.loginContentWrapper, { opacity: loginOpacity }]}>
@@ -585,7 +600,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     splashContainer: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: COLORS.background,
         justifyContent: 'center',
         alignItems: 'center',

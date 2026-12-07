@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFonts } from 'expo-font';
-import { Tabs, useFocusEffect, useNavigation, useRouter } from 'expo-router';
+import { Tabs, useFocusEffect, useRouter } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
 import { useCallback, useState } from 'react';
 import { Alert, Platform, useWindowDimensions } from 'react-native';
@@ -16,7 +16,6 @@ const COLORS = {
 
 export default function TabLayout() {
     const router = useRouter();
-    const navigation = useNavigation();
     const { width, height } = useWindowDimensions();
     const [empresaState, setEmpresaState] = useState(false);
     const [adminState, setAdminState] = useState(false);
@@ -54,10 +53,7 @@ export default function TabLayout() {
                     await SecureStore.deleteItemAsync('empresa_id');
                     await SecureStore.deleteItemAsync('user_id');
                     await SecureStore.deleteItemAsync('rol');
-                    navigation.reset({
-                      index: 0,
-                      routes: [{ name: 'index' as never }],
-                    });
+                    router.replace('/');
                 }
             }
         ]);
@@ -101,7 +97,7 @@ export default function TabLayout() {
                     title: 'Inicio',
                     tabBarLabel: 'Inicio',
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "home" : "home-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "home" : "home-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />
@@ -113,7 +109,7 @@ export default function TabLayout() {
                     tabBarLabel: 'Perfil',
                     href: empresaState ? null : undefined,
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "person" : "person-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "person" : "person-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />
@@ -125,7 +121,7 @@ export default function TabLayout() {
                     tabBarLabel: 'Empresa',
                     href: !empresaState ? null : undefined,
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "business" : "business-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "business" : "business-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />
@@ -137,7 +133,7 @@ export default function TabLayout() {
                     tabBarLabel: 'QR',
                     href: !empresaState ? null : undefined,
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "qr-code" : "qr-code-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "qr-code" : "qr-code-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />
@@ -149,7 +145,7 @@ export default function TabLayout() {
                     tabBarLabel: 'Admin',
                     href: !adminState ? null : undefined,
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "shield-checkmark" : "shield-checkmark-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "shield-checkmark" : "shield-checkmark-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />
@@ -161,7 +157,7 @@ export default function TabLayout() {
                     tabBarLabel: 'Ubicaciones',
                     href: !adminState ? null : undefined,
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "location" : "location-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "location" : "location-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />
@@ -173,7 +169,7 @@ export default function TabLayout() {
                     tabBarLabel: 'Catálogo',
                     href: !adminState ? null : undefined,
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "pricetags" : "pricetags-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "pricetags" : "pricetags-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />
@@ -185,7 +181,7 @@ export default function TabLayout() {
                     tabBarLabel: 'Notifs',
                     href: !adminState ? null : undefined,
                     tabBarIcon: ({ color, focused }) => (
-                        <Ionicons name={focused ? "notifications" : "notifications-outline"} size={normalize(22)} color={color} />
+                        <Ionicons name={focused ? "notifications" : "notifications-outline"} size={normalize(22)} color={color as string} />
                     ),
                 }}
             />

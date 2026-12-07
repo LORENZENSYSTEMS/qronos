@@ -172,7 +172,9 @@ export default function HomeScreen() {
     fetchUbicaciones();
   }, []);
 
-  const onRefresh = () => refetchStores();
+  const onRefresh = () => {
+    refetchStores();
+  };
 
   const filteredLugares = useMemo(() => {
     return lugares.filter(lugar => {
@@ -225,7 +227,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+      <StatusBar barStyle="light-content" />
 
       {/* ENCABEZADO */}
       <View style={[styles.header, { paddingTop: Math.max(safeAreaInsets.top, 5) }]}>
@@ -661,7 +663,7 @@ const styles = StyleSheet.create({
   premiumCard: { backgroundColor: COLORS.cardBg, borderRadius: 24, marginBottom: 30, overflow: 'hidden', borderWidth: 1, borderColor: '#23262f', width: '100%' },
   cardHeaderWrapper: { height: 140, width: '100%', position: 'relative', backgroundColor: '#16181d', overflow: 'hidden' },
   cardAtmosphereImage: { width: '100%', height: '100%', opacity: 0.85 },
-  cardOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.2)' },
+  cardOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.2)' },
   cardTopBadges: { position: 'absolute', top: 15, left: 15, right: 15, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   promoBadge: { backgroundColor: COLORS.accent, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
   promoText: { color: '#000', fontFamily: FONTS.textBold, fontSize: 10, textTransform: 'uppercase' },
@@ -695,12 +697,12 @@ const styles = StyleSheet.create({
 
   // --- NUEVOS ESTILOS DEL MODAL (SEGÚN LA IMAGEN DE REFERENCIA) ---
   modalContainer: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
-  modalBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.85)' },
+  modalBackdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.85)' },
   modalCard: { height: '94%', width: '100%', backgroundColor: COLORS.background, borderTopLeftRadius: 30, borderTopRightRadius: 30, overflow: 'hidden' },
   modalCardTablet: { maxWidth: 600, height: '88%', borderRadius: 30, marginBottom: '4%' },
   modalHeaderImageContainer: { height: 260, width: '100%', position: 'relative' },
   modalHeroImage: { width: '100%', height: '100%' },
-  modalGradient: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.35)' },
+  modalGradient: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.35)' },
   topBackBtn: { position: 'absolute', top: 20, left: 20, backgroundColor: 'rgba(0,0,0,0.5)', width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center' },
   topFavoriteBtn: { position: 'absolute', top: 20, right: 20, backgroundColor: 'rgba(0,0,0,0.5)', width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center' },
 
@@ -740,6 +742,6 @@ const styles = StyleSheet.create({
   whatsappBtnTitleFilled: { color: '#000', fontFamily: FONTS.textBold, fontSize: 13 },
   whatsappBtnSubtextFilled: { color: '#000', opacity: 0.8, fontFamily: FONTS.textRegular, fontSize: 10 },
 
-  fullScreenOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.96)', zIndex: 9999, justifyContent: 'center', alignItems: 'center' },
+  fullScreenOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.96)', zIndex: 9999, justifyContent: 'center', alignItems: 'center' },
   closeOverlayBtn: { position: 'absolute', right: 20, zIndex: 10000, backgroundColor: 'rgba(255,255,255,0.1)', padding: 10, borderRadius: 30 },
 });

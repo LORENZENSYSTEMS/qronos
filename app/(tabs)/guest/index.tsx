@@ -228,7 +228,7 @@ export default function GuestIndex() {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+            <StatusBar barStyle="light-content" />
 
             {/* HEADER DE INVITADO */}
             <View style={[styles.header, { paddingTop: safeAreaInsets.top + 10 }]}>
@@ -583,7 +583,7 @@ const styles = StyleSheet.create({
         opacity: 0.85
     },
     cardOverlay: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: 'rgba(0,0,0,0.2)'
     },
     cardTopBadges: {
@@ -644,12 +644,12 @@ const styles = StyleSheet.create({
     emptyText: { color: COLORS.textSec, marginTop: 10, fontFamily: FONTS.textRegular },
 
     modalContainer: { flex: 1, justifyContent: 'flex-end' },
-    modalBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.85)' },
+    modalBackdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.85)' },
     modalCard: { height: '92%', backgroundColor: COLORS.background, borderTopLeftRadius: 30, borderTopRightRadius: 30, overflow: 'hidden' },
     modalHeaderImageContainer: { height: 250, width: '100%', position: 'relative' },
     modalHeroImage: { width: '100%', height: '100%' },
     modalGradient: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: 'rgba(0,0,0,0.25)'
     },
     closeBtn: { position: 'absolute', top: 20, right: 20, backgroundColor: 'rgba(0,0,0,0.5)', padding: 8, borderRadius: 20 },

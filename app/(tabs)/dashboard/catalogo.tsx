@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFonts } from 'expo-font';
 import { useRouter } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
     ActivityIndicator,
     Alert,
@@ -44,6 +44,30 @@ interface Categoria {
     id: number;
     nombre: string;
 }
+
+// El backend puede devolver el detalle del error en distintas propiedades
+// (`error`, `message` o `mensaje`) y no siempre en JSON.
+const extractErrorMessage = async (response: any, fallback: string): Promise<string> => {
+    try {
+        const text = await response.text();
+        if (!text?.trim()) return fallback;
+
+        try {
+            const body = JSON.parse(text);
+            const detail = body?.error ?? body?.message ?? body?.mensaje;
+
+            if (typeof detail === 'string' && detail.trim()) return detail.trim();
+            if (detail) return JSON.stringify(detail);
+        } catch {
+            // La respuesta no es JSON: se usa el texto tal cual.
+        }
+
+        return text.trim();
+    } catch (parseError) {
+        console.warn('No se pudo leer el cuerpo del error:', parseError);
+        return fallback;
+    }
+};
 
 export default function CatalogoScreen() {
     const router = useRouter();
@@ -106,6 +130,9 @@ export default function CatalogoScreen() {
                 const data = await destacadasRes.json();
                 const lista = Array.isArray(data) ? data : (data.empresas || []);
                 setDestacadas(lista.filter((e: any) => e.destacada && e.activo !== false).map((e: any) => e.empresa_id));
+            } else {
+                const message = await extractErrorMessage(destacadasRes, "No se pudieron cargar las tiendas destacadas.");
+                console.warn("Error al cargar destacadas:", destacadasRes.status, message);
             }
         } catch (error) {
             console.error("Error de red:", error);
@@ -141,8 +168,9 @@ export default function CatalogoScreen() {
                 setCategorias(prev => [...prev, { id: categoria.categoria_id, nombre: categoria.nombre }]);
                 setNuevaCategoria('');
             } else {
-                const err = await response.json();
-                Alert.alert("Error", err.message || "No se pudo agregar la categoría.");
+                const message = await extractErrorMessage(response, "No se pudo agregar la categoría.");
+                console.error("Error al agregar categoría:", response.status, message);
+                Alert.alert("Error", message);
             }
         } catch (error) {
             console.error("Error al agregar categoría:", error);
@@ -168,8 +196,9 @@ export default function CatalogoScreen() {
                             if (response.ok) {
                                 setCategorias(prev => prev.filter(c => c.id !== categoria.id));
                             } else {
-                                const err = await response.json();
-                                Alert.alert("Error", err.message || "No se pudo eliminar la categoría.");
+                                const message = await extractErrorMessage(response, "No se pudo eliminar la categoría.");
+                                console.error("Error al eliminar categoría:", response.status, message);
+                                Alert.alert("Error", message);
                             }
                         } catch (error) {
                             console.error("Error al eliminar categoría:", error);
@@ -197,11 +226,16 @@ export default function CatalogoScreen() {
             });
 
             if (!response.ok) {
-                const err = await response.json();
+                const message = await extractErrorMessage(
+                    response,
+                    "No se pudo actualizar la tienda destacada."
+                );
+                console.error("Error al cambiar destacada:", response.status, message);
+
                 setDestacadas(prev =>
                     proximoEstado ? prev.filter(id => id !== store.id) : [...prev, store.id]
                 );
-                Alert.alert("Error", err.message || "No se pudo actualizar la tienda.");
+                Alert.alert("Error", message);
             }
         } catch (error) {
             setDestacadas(prev =>
@@ -222,7 +256,7 @@ export default function CatalogoScreen() {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+            <StatusBar barStyle="light-content" />
 
             <View style={styles.header}>
                         <TouchableOpacity onPress={() => router.back()} style={styles.headerBtn}>

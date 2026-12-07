@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFonts } from 'expo-font';
-import { useNavigation, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
     ActivityIndicator,
@@ -46,7 +46,6 @@ const FONTS = {
 export default function Register() {
     const safeareaInsets = useSafeAreaInsets();
     const router = useRouter();
-    const navigation = useNavigation();
     const { width } = useWindowDimensions(); // <-- Obtenemos el ancho dinámicamente
 
     const [nombreCompleto, setNombreCompleto] = useState("");
@@ -112,10 +111,7 @@ export default function Register() {
                 );
 
                 //
-             navigation.reset({
-                index: 0,
-                routes: [{ name: `index` as never }],
-                });
+             router.replace('/');
             }
 
         } catch (error: any) {
@@ -140,7 +136,7 @@ export default function Register() {
         >
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                 <View style={styles.fullScreenContainer}>
-                    <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+                    <StatusBar barStyle="light-content" />
 
                     {/* --- CONTENEDOR RESPONSIVO CENTRAL --- */}
                     <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
