@@ -35,6 +35,17 @@ npm run reset-project
 
 This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
+## Publicar en Android (Google Play)
+
+Las versiones se publican automáticamente al empujar un tag `v*`:
+
+```bash
+git tag v1.2.1 && git push origin v1.2.1
+```
+
+Ver [docs/release-android.md](./docs/release-android.md) para requisitos,
+verificación y solución de problemas.
+
 ## Learn more
 
 To learn more about developing your project with Expo, look at the following resources:

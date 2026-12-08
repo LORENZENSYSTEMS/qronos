@@ -1,10 +1,21 @@
 name: Release Android
 
+run_name: Release ${{ github.ref_name || 'manual' }}
+
 on:
+  # Solo se publica cuando se empuja un tag de versión (ej. v1.2.1).
+  # Los push normales a master NO disparan una release.
   push:
-    branches:
-      - master
+    tags:
+      - 'v*'
+      - '!v*-preview'
+  # Permite lanzarlo a mano: eas workflow:run .eas/workflows/release-android.yml
   workflow_dispatch: {}
+
+# Evita dos releases simultáneas sobre la misma app de Play.
+concurrency:
+  group: release-android
+  queue: max
 
 jobs:
   build_android:
@@ -13,7 +24,7 @@ jobs:
     params:
       platform: android
       profile: production
-      message: ${{ github.commit_message || 'Release desde Expo Workflows' }}
+      message: ${{ github.commit_message || github.ref_name || 'Release desde Expo Workflows' }}
 
   submit_android:
     name: Publicar en Google Play (producción)
