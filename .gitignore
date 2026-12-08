@@ -44,3 +44,4 @@ app-example
 
 # Google Cloud service account keys
 qronnosapp-*.json
+client_secret_*.json
